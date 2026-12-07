@@ -21,7 +21,7 @@ Open an issue before writing code if your change would:
 
 ## Development Baseline
 
-- Node.js 22+
+- Node.js 22.16+ (built-in `node:sqlite` with FTS5)
 - Pure ESM
 - Keep the zero-extra-dependency approach unless there is a strong reason not to
 - Do not commit secrets, `.env` files, or generated runtime data
