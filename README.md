@@ -342,6 +342,8 @@ Until they are set the panel shows **Not connected** with the variables to set, 
 
 `ingest/` is a standalone Python 3.10+ service that continuously collects, cleans, deduplicates and entity-extracts border-region reporting from English- and Spanish-language outlets, loads government/research datasets as historical baselines, and flags anomalies (e.g. a spike in violence reporting in a border county relative to its own history). The Node dashboard reads its JSON API and renders the **Border Watch** panel.
 
+On Debian/Ubuntu, install the venv module first (`sudo apt install python3-venv`); without it `python3 -m venv` fails.
+
 ```bash
 cd ingest
 python3 -m venv .venv && . .venv/bin/activate   # later `python` commands use the venv; keep it active
