@@ -9,7 +9,7 @@
 [![Live Website](https://img.shields.io/badge/live-crucix.live-00d4ff?style=for-the-badge)](https://www.crucix.live/)
 [![Open Demo](https://img.shields.io/badge/open-live%20dashboard-0b1220?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.crucix.live/)
 
-[![Node.js 22+](https://img.shields.io/badge/node-22%2B-brightgreen)](#quick-start)
+[![Node.js 22.16+](https://img.shields.io/badge/node-22.16%2B-brightgreen)](#quick-start)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPLv3-blue.svg)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/dependencies-1%20(express)-orange)](#architecture)
 [![Sources](https://img.shields.io/badge/OSINT%20sources-27-cyan)](#data-sources-27)
@@ -92,7 +92,7 @@ npm run dev
 
 The dashboard opens automatically at `http://localhost:3117` and immediately begins its first intelligence sweep. This initial sweep queries all 27 sources in parallel and typically takes 30–60 seconds — the dashboard will appear empty until the sweep completes and pushes the first data update. After that, it auto-refreshes every 15 minutes via SSE (Server-Sent Events). No manual page refresh needed.
 
-**Requirements:** Node.js 22+ (uses native `fetch`, top-level `await`, ESM)
+**Requirements:** Node.js 22.16+ (uses native `fetch`, top-level `await`, ESM, and the built-in `node:sqlite` module with FTS5). On Node 22.0–22.12 the server exits at startup with `No such built-in module: node:sqlite`; on 22.13–22.15 the Follow the Money offshore search fails with `no such module: fts5`.
 
 ### Docker
 
@@ -716,8 +716,10 @@ crucix/
 | `npm run cjng:graph` | `node scripts/cjng-graph.mjs` | Refresh the InSight Crime CJNG corpus and rebuild the knowledge graph (`--full` re-pulls everything, `--offline` rebuilds from the cached corpus) |
 | `npm run insight:graph -- <cjng\|co\|ve>` | `node scripts/insight-graph.mjs` | Same pipeline for any InSight Crime graph profile: the CJNG org graph or the Colombia / Venezuela country graphs (`--full`, `--offline`, `--snapshot` to refresh `config/<key>-graph-snapshot.json.gz`) |
 | `npm run ingest` | `python -m crucix_ingest serve` | Start the Border Watch ingestion service (needs the `ingest/` venv active) |
-| `npm run ingest:poll` | `python -m crucix_ingest poll` | One polling pass over every enabled source |
-| `npm run ingest:test` | `cd ingest && python -m pytest` | Ingestion test suite (recorded fixtures, no network) |
+| `npm run ingest:poll` | `python -m crucix_ingest poll` | One polling pass over every enabled source (needs the `ingest/` venv active) |
+| `npm run ingest:test` | `cd ingest && python -m pytest` | Ingestion test suite (recorded fixtures, no network; needs the `ingest/` venv active, otherwise `python: not found` on systems without a `python` command) |
+
+The Node test suite has no npm script; run it with `node --test test/*.test.mjs` (recorded fixtures, no network).
 
 ---
 
@@ -835,7 +837,7 @@ Then try starting again. You can also change the port by setting `PORT=3118` in 
 ```bash
 node --version
 ```
-Crucix requires Node.js 22 or later. If you have an older version, download the latest LTS from [nodejs.org](https://nodejs.org/).
+Crucix requires Node.js 22.16 or later (for the built-in `node:sqlite` module with FTS5). If you have an older version, download the latest LTS from [nodejs.org](https://nodejs.org/).
 
 ### Dashboard shows empty panels after first start
 
