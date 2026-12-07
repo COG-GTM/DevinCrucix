@@ -719,7 +719,7 @@ crucix/
 | `npm run ingest:poll` | `python -m crucix_ingest poll` | One polling pass over every enabled source (needs the `ingest/` venv active) |
 | `npm run ingest:test` | `cd ingest && python -m pytest` | Ingestion test suite (recorded fixtures, no network; needs the `ingest/` venv active, otherwise `python: not found` on systems without a `python` command) |
 
-The Node test suite has no npm script; run it with `node --test test/*.test.mjs` (recorded fixtures, no network).
+The Node test suite has no npm script; run it with `node --test test/*.test.mjs`. It uses recorded fixtures except the `test/llm-*-integration.test.mjs` files: the Ollama test probes `OLLAMA_BASE_URL` (default `http://localhost:11434`) and skips if it is unreachable, and the MiniMax, Mistral and OpenRouter tests call the live APIs when their keys (`MINIMAX_API_KEY`, `MISTRAL_API_KEY`, `LLM_API_KEY` with `LLM_PROVIDER=openrouter`) are set, otherwise skip.
 
 ---
 
