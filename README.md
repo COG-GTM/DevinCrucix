@@ -344,7 +344,7 @@ Until they are set the panel shows **Not connected** with the variables to set, 
 
 ```bash
 cd ingest
-python -m venv .venv && . .venv/bin/activate
+python3 -m venv .venv && . .venv/bin/activate   # later `python` commands use the venv; keep it active
 pip install -e '.[dev]'
 python -m spacy download xx_ent_wiki_sm   # multilingual NER model (optional; NER degrades gracefully without it)
 
